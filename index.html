@@ -1,230 +1,525 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>100 سبب بحبك ❤️</title>
+<title>إلى حبيبتي ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Tahoma, sans-serif;
-  background: linear-gradient(135deg, #ffe0e9, #fff0f5, #fbd0df);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow-x: hidden;
-  color: #71384e;
+    font-family: 'Cairo', sans-serif;
+    background: #faf6f0;
+    color: #422b2b;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    background:
+      linear-gradient(rgba(36, 19, 22, .62), rgba(36, 19, 22, .72)),
+      url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1800&q=85")
+      center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    letter-spacing: 4px;
+    color: #e9c9a0;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(55px, 10vw, 100px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #f1e4dc;
+    line-height: 2;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 13px 35px;
+    border: 1px solid #e5c39b;
+    border-radius: 40px;
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: #e5c39b;
+    color: #382323;
+}
+
+section {
+    padding: 90px 20px;
 }
 
 .container {
-  width: 90%;
-  max-width: 430px;
-  padding: 30px 20px;
-  background: rgba(255,255,255,0.8);
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #d78ba855;
-  position: relative;
-  z-index: 2;
+    max-width: 950px;
+    margin: auto;
 }
 
-h1 {
-  color: #d34d80;
-  font-size: 27px;
+.section-title {
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: clamp(35px, 7vw, 55px);
+    color: #793e49;
+    margin-bottom: 15px;
 }
 
-.subtitle {
-  color: #9c637a;
-  font-size: 15px;
+.section-subtitle {
+    text-align: center;
+    color: #927d76;
+    margin-bottom: 45px;
+    line-height: 2;
+}
+
+.letter-section {
+    background: #fffdf9;
+}
+
+.letter {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 35px;
+    background: white;
+    border: 1px solid #eadbc9;
+    box-shadow: 0 15px 45px rgba(75, 43, 43, .06);
+    text-align: center;
+    border-radius: 8px;
+    position: relative;
+}
+
+.letter::before {
+    content: "♥";
+    display: block;
+    font-size: 28px;
+    color: #b8757b;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    line-height: 2.2;
+    color: #63464a;
+}
+
+.reasons-section {
+    background: #f3eae1;
+}
+
+.reason-card {
+    max-width: 650px;
+    min-height: 260px;
+    margin: auto;
+    background: #fffdf9;
+    border: 1px solid #e5d1c0;
+    border-radius: 12px;
+    padding: 40px 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 35px rgba(65, 35, 35, .06);
+}
+
+.reason-number {
+    color: #b58a61;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.reason-text {
+    font-family: 'Amiri', serif;
+    font-size: clamp(25px, 5vw, 35px);
+    line-height: 1.8;
+    color: #713e48;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reason-button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #793e49;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reason-button:hover {
+    background: #a35e68;
+    transform: translateY(-2px);
+}
+
+.progress {
+    width: 100%;
+    max-width: 400px;
+    height: 5px;
+    background: #eee2d8;
+    border-radius: 10px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 1%;
+    background: #a35e68;
+    transition: .4s;
+}
+
+.song-section {
+    background: #fffdf9;
+    text-align: center;
+}
+
+.song-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    background: #f5ede5;
+    border-radius: 12px;
+}
+
+.song-box iframe {
+    width: 100%;
+    height: 315px;
+    border: none;
+    border-radius: 8px;
+}
+
+.final-section {
+    text-align: center;
+    background: #432b30;
+    color: white;
+}
+
+.final-section h2 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(40px, 8vw, 65px);
+    color: #e8c6a0;
+    margin-bottom: 20px;
+}
+
+.final-section p {
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+    line-height: 2;
+    max-width: 700px;
+    margin: auto;
+    color: #f2e5df;
 }
 
 .heart {
-  font-size: 55px;
-  margin: 15px;
-  animation: beat 1s infinite;
+    color: #d58b91;
+    font-size: 35px;
+    margin-top: 25px;
+    animation: beat 1.2s infinite;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #2d1d21;
+    color: #bda6a1;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
 }
 
 @keyframes beat {
-  50% { transform: scale(1.2); }
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.2);}
 }
 
-.card {
-  background: #fff0f5;
-  border: 2px dashed #e99ab8;
-  border-radius: 20px;
-  padding: 30px 15px;
-  margin: 25px 0;
-  min-height: 145px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 21px;
-  line-height: 1.8;
-  transition: 0.3s;
-}
-
-button {
-  border: none;
-  background: #d94f83;
-  color: white;
-  padding: 15px 30px;
-  border-radius: 30px;
-  font-size: 17px;
-  cursor: pointer;
-  box-shadow: 0 5px 15px #d94f8355;
-}
-
-button:hover {
-  background: #bd386b;
-  transform: scale(1.05);
-}
-
-.counter {
-  margin-top: 20px;
-  font-size: 14px;
-  color: #a45b79;
-}
-
-.floating {
-  position: fixed;
-  bottom: -30px;
-  font-size: 25px;
-  animation: float 6s linear infinite;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+@media(max-width:600px) {
+    section {padding: 65px 17px;}
+    .letter {padding: 30px 20px;}
+    .letter p {font-size: 21px;}
+    .song-box iframe {height: 220px;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <div class="heart">❤️</div>
+<!-- الصفحة الرئيسية -->
+<header class="hero">
+    <div class="hero-content">
+        <div class="small-title">A LITTLE SOMETHING FOR YOU</div>
+        <h1>إلى حبيبتي</h1>
+        <p>
+            لأنك أجمل صدفة وأحلى اختيار،
+            عملتلك حاجة صغيرة تشبه جزء من حبي ليكي.
+        </p>
+        <a href="#letter" class="main-button">افتحي هديتك ♥</a>
+    </div>
+</header>
 
-  <h1>100 سبب بحبك عشانهم</h1>
+<!-- رسالة إلى حبيبتي -->
+<section class="letter-section" id="letter">
+    <div class="container">
+        <h2 class="section-title">إلى حبيبتي</h2>
+        <p class="section-subtitle">رسالة صغيرة من قلبي ليكي</p>
 
-  <p class="subtitle">
-    كل ضغطة هتكتشفي سبب جديد يخليكي تعرفي مكانتك عندي ❤️
-  </p>
+        <div class="letter">
+            <p>
+                حبيبتي، يمكن الكلام مهما كان جميل مش هيقدر يوصف
+                مكانتك عندي، بس حبيت أعملك حاجة تفضل تفكرك
+                إن في قلب بيحبك، وبيختارك كل يوم من جديد.
+                <br><br>
+                وجودك في حياتي فرق معايا، وبقيت أتمنى كل الأيام
+                الجاية تكون معاكي، ونعيش سوا تفاصيل كتير
+                نستناها ونحلم بيها.
+                <br><br>
+                بحبك، وبتمنى أفضل سبب في ابتسامتك.
+            </p>
+        </div>
+    </div>
+</section>
 
-  <div class="card" id="reason">
-    إنتِ مستعدة تعرفي أنا بحبك ليه؟ 🥹
-  </div>
+<!-- 100 سبب -->
+<section class="reasons-section">
+    <div class="container">
+        <h2 class="section-title">100 سبب بحبك عشانهم</h2>
+        <p class="section-subtitle">
+            وكل سبب فيهم وراه حكاية في قلبي ❤️
+        </p>
 
-  <button onclick="nextReason()">
-    اكتشفي سبب جديد ❤️
-  </button>
+        <div class="reason-card">
+            <div class="reason-number" id="reasonNumber">السبب رقم 1 من 100</div>
+            <div class="reason-text" id="reasonText">
+                بحبك لأنك بقيتي أجمل جزء في يومي.
+            </div>
 
-  <div class="counter" id="counter">
-    السبب 0 من 100
-  </div>
-</div>
+            <button class="reason-button" onclick="nextReason()">
+                السبب اللي بعده ♥
+            </button>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الأغنية -->
+<section class="song-section">
+    <div class="container">
+        <h2 class="section-title">أغنيتنا 🎶</h2>
+        <p class="section-subtitle">
+            كل ما تسمعيها افتكريني ❤️
+        </p>
+
+        <div class="song-box">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/z4KMUyXeXEk"
+                title="Our song"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- النهاية -->
+<section class="final-section">
+    <div class="container">
+        <h2>ولسه البداية...</h2>
+        <p>
+            نفسي كل اللي جاي من عمري يكون فيه إنتي،
+            ونفضل نكبر سوا، ونحقق أحلامنا،
+            ونبص لبعض بعد سنين ونكون لسه بنحب بعض
+            بنفس اللهفة وأكتر.
+            <br><br>
+            إنتي اختياري، وحبيبتي، وأجمل حاجة حصلتلي.
+        </p>
+        <div class="heart">♥</div>
+    </div>
+</section>
+
+<footer>
+    صُنعت بكل الحب، مخصوص ليكي ❤️
+</footer>
 
 <script>
 const reasons = [
-"عشان ضحكتك بتخلّي يومي أحلى.",
-"عشان وجودك في حياتي نعمة.",
-"عشان صوتك بيطمن قلبي.",
-"عشان عيونك فيها حكايات بحب أتوه فيها.",
-"عشان بتخليني أكون على طبيعتي.",
-"عشان إنتِ أجمل صدفة في حياتي.",
-"عشان كلامك مهما طال مش بمل منه.",
-"عشان بحب تفاصيلك الصغيرة.",
-"عشان وجودك بيهون عليا الدنيا.",
-"عشان إنتِ الشخص اللي نفسي أكمل معاه عمري.",
-"عشان قلبك الجميل.",
-"عشان اهتمامك بيا.",
-"عشان كل مرة بتخليني أحبك أكتر.",
-"عشان بحب أشاركك يومي.",
-"عشان إنتِ راحتي وأماني.",
-"عشان بحلم بمستقبلنا سوا.",
-"عشان حتى سكوتك بحبه.",
-"عشان إنتِ مختلفة عن كل الناس.",
-"عشان بحب أشوفك مبسوطة.",
-"عشان اختياري ليكي بيتجدد كل يوم.",
-"عشان وجودك بيخلّي للحياة معنى.",
-"عشان تفاصيلك محفورة في قلبي.",
-"عشان إنتِ أجمل حكاية حصلتلي.",
-"عشان بحب أسمع منك كلمة بحبك.",
-"عشان نفسي أفضل جنبك في كل مراحل عمرك.",
-"عشان إنتِ صاحبتي وحبيبتي وشريكة عمري.",
-"عشان ضحكتك بتنسيني تعبي.",
-"عشان بحب غيرتك عليا.",
-"عشان كل لحظة معاكي غالية.",
-"عشان نفسي أكون سبب سعادتك.",
-"عشان بحب أحكيلك كل حاجة.",
-"عشان إنتِ أول حد بييجي في بالي.",
-"عشان بحس إني محظوظ بيكي.",
-"عشان بحب أحلامك وطموحاتك.",
-"عشان نفسي أحقق معاكي أحلامنا.",
-"عشان بحب حتى خناقنا لما نتصالح.",
-"عشان إنتِ بيتي اللي برتاح فيه.",
-"عشان كل يوم معاكي يستاهل.",
-"عشان بحب شخصيتك.",
-"عشان مش متخيل مستقبلي من غيرك.",
-"عشان إنتِ حبيبتي مهما عدى الزمن.",
-"عشان بحب أفتكر أول كلام بينا.",
-"عشان وجودك أجمل هدية.",
-"عشان بحب أشاركك أبسط تفاصيل يومي.",
-"عشان إنتِ الأمان وسط زحمة الدنيا.",
-"عشان نفسي أكبر معاكي.",
-"عشان بحب لما تفرحي من قلبك.",
-"عشان كل حاجة فيكي ليها مكانة عندي.",
-"عشان إنتِ حبيبتي النهارده وبكرة وكل يوم.",
-"عشان ببساطة... إنتِ إنتِ ❤️"
+"بحبك لأنك بقيتي أجمل جزء في يومي.",
+"بحب ضحكتك اللي بتخليني أنسى أي حاجة مضايقاني.",
+"بحب صوتك حتى لو بتتكلمي في أبسط التفاصيل.",
+"بحب عيونك اللي بشوف فيهم الدنيا بشكل مختلف.",
+"بحب اهتمامك بيا.",
+"بحب طريقتك في الكلام.",
+"بحب إنك بتعرفي تفرحيني من غير ما تحاولي.",
+"بحب وجودك حتى لو ساكتين.",
+"بحب تفاصيلك الصغيرة.",
+"بحب إنك أول واحدة بتيجي في بالي.",
+"بحب لما تحكيلي عن يومك.",
+"بحب غيرتك عليا.",
+"بحب لما تضحكي من قلبك.",
+"بحب طيبتك.",
+"بحب حنيتك.",
+"بحب إنك بتخليني أحس إني مهم.",
+"بحب كلامك الحلو.",
+"بحب إنك مختلفة عن أي حد.",
+"بحب عفويتك.",
+"بحب لما تناديني.",
+"بحب إنك بتوحشيني حتى وإنتي لسه معايا.",
+"بحب كل لحظة بنتكلم فيها.",
+"بحب إنك بتشاركينني أحلامك.",
+"بحب طموحك.",
+"بحب إصرارك.",
+"بحب إنك بتخليني أكون نفسي.",
+"بحب إنك بتفهميني من غير كلام كتير.",
+"بحب رسائلك.",
+"بحب صباحي لما يبدأ بيكي.",
+"بحب ليلي لما ينتهي بكلامك.",
+"بحب إنك بقيتي جزء من خططي.",
+"بحب إني بتخيل مستقبلي معاكي.",
+"بحب إنك بتطمني قلبي.",
+"بحب اهتمامك بأصغر التفاصيل.",
+"بحب طريقة تفكيرك.",
+"بحب قلبك الجميل.",
+"بحب إنك بتخليني أشتاقلك.",
+"بحب لما نضحك على حاجات محدش غيرنا يفهمها.",
+"بحب ذكرياتنا.",
+"بحب كل مرة بتقوليلي فيها إنك بتحبيني.",
+"بحب إنك بتخليني أحس بالأمان.",
+"بحب وجودك في حياتي.",
+"بحب إنك بتخلّي الأيام العادية مميزة.",
+"بحب إنك أول شخص عايز أحكيله أي حاجة.",
+"بحب إنك بتسمعيني.",
+"بحب إنك بتشاركينني فرحتي.",
+"بحب إنك بتكوني جنبي وقت تعبي.",
+"بحب إنك بتخليني أبتسم وأنا لوحدي.",
+"بحب تفاصيل وشك.",
+"بحب ملامحك وقت الفرح.",
+"بحب صوت ضحكتك.",
+"بحب طريقتك لما تزعلي وترجعي تضحكي.",
+"بحب إنك مش شبه حد.",
+"بحب إنك بتخليني أحلم بحياة أجمل.",
+"بحب إنك شريكتي في أحلامي.",
+"بحب إني عايز أشاركك كل نجاح.",
+"بحب إني عايز أكون سند ليكي.",
+"بحب إنك بتخليني أحاول أبقى أحسن.",
+"بحب إنك بتضيفي لحياتي معنى.",
+"بحب كل كلمة حلوة منك.",
+"بحب اهتمامك بتفاصيلي.",
+"بحب لما تسألي عليا.",
+"بحب إنك بتفتكري الحاجات الصغيرة.",
+"بحب إنك بتخليني أحس إني محظوظ.",
+"بحب إنك أقرب حد لقلبي.",
+"بحب إنك بتوحشيني بسرعة.",
+"بحب إن كل أغنية حلوة بتفكرني بيكي.",
+"بحب إني بشوفك في أحلامي.",
+"بحب إن وجودك بيهون عليا.",
+"بحب إنك بتخليني أستنى بكرة.",
+"بحب إن عندي حد زيك في حياتي.",
+"بحب إنك بتخليني أضحك من قلبي.",
+"بحب طريقتك في التعبير عن حبك.",
+"بحب إنك بتشاركينني لحظاتك.",
+"بحب إنك بتخليني أتمنى الوقت يقف وإحنا سوا.",
+"بحب إنك أجمل تفاصيل يومي.",
+"بحب إنك بتخليني أصدق إن الحب جميل.",
+"بحب إنك بتديني أمل.",
+"بحب إنك بتخليني أفتخر بيكي.",
+"بحب إني عايز أشوفك سعيدة دايمًا.",
+"بحب إنك أول اختيار وآخر اختيار.",
+"بحب إني عايز أعيش معاكي كل المراحل.",
+"بحب فكرة إننا نكبر سوا.",
+"بحب إني بتخيل بيتنا وضحكتنا فيه.",
+"بحب إن أحلامي بقت فيها إنتي.",
+"بحب إنك حبيبتي وصاحبتي.",
+"بحب إنك بتخليني أحس إن الدنيا لسه بخير.",
+"بحب كل حاجة بتفكّرني بيكي.",
+"بحب إن قلبي اختارك.",
+"بحب إن كل يوم بيعدّي بحبك أكتر.",
+"بحب إنك نعمة في حياتي.",
+"بحب إنك أجمل من كل الكلام.",
+"بحب إن مفيش حد بياخد مكانك.",
+"بحب إني مهما قلت مش هقدر أوصف حبي ليكي.",
+"بحب إنك إنتي، بكل تفاصيلك.",
+"بحب إن قلبي مطمن معاكي.",
+"بحب إنك الشخص اللي عايز أكمل معاه عمري.",
+"بحبك النهارده وبكرة وكل يوم.",
+"وبحبك لأنك ببساطة حبيبتي."
 ];
 
-// تكرار الأسباب لإكمال 100 سبب
-while (reasons.length < 100) {
-  reasons.push(
-    "عشان كل يوم باكتشف فيكي حاجة جديدة تخليني أحبك أكتر ❤️"
-  );
-}
+let currentReason = 0;
 
-let current = 0;
+function showReason() {
+    document.getElementById("reasonText").textContent =
+        reasons[currentReason];
+
+    document.getElementById("reasonNumber").textContent =
+        "السبب رقم " + (currentReason + 1) + " من 100";
+
+    document.getElementById("progressBar").style.width =
+        ((currentReason + 1) / 100 * 100) + "%";
+
+    const button = document.querySelector(".reason-button");
+
+    button.textContent = currentReason === 99
+        ? "ابدئي من الأول ♥"
+        : "السبب اللي بعده ♥";
+}
 
 function nextReason() {
-  if (current >= reasons.length) {
-    document.getElementById("reason").innerHTML =
-      "خلصت الأسباب الـ100... بس حبي ليكي ملوش آخر! ❤️";
-    document.getElementById("counter").innerHTML =
-      "100 سبب... وحب بلا نهاية ♾️";
-    return;
-  }
+    currentReason++;
 
-  document.getElementById("reason").innerHTML =
-    reasons[current];
+    if (currentReason >= reasons.length) {
+        currentReason = 0;
+    }
 
-  current++;
-
-  document.getElementById("counter").innerHTML =
-    `السبب ${current} من 100`;
-
-  createHeart();
+    showReason();
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating";
-  heart.innerHTML = "❤️";
-  heart.style.left = Math.random() * 100 + "vw";
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 6000);
-}
+showReason();
 </script>
 
 </body>
