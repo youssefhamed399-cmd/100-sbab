@@ -16,61 +16,69 @@
 }
 
 html {
+    width: 100%;
+    overflow-x: hidden;
     scroll-behavior: smooth;
 }
 
 body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     font-family: 'Cairo', sans-serif;
     background: #faf6f0;
     color: #422b2b;
-    overflow-x: hidden;
+}
+
+img, iframe {
+    max-width: 100%;
 }
 
 .hero {
-    min-height: 100vh;
+    width: 100%;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 30px 20px;
-    position: relative;
+    padding: 35px 20px;
     background:
-      linear-gradient(rgba(36, 19, 22, .62), rgba(36, 19, 22, .72)),
+      linear-gradient(rgba(36,19,22,.65), rgba(36,19,22,.75)),
       url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1800&q=85")
-      center/cover;
+      center/cover no-repeat;
     color: white;
 }
 
 .hero-content {
+    width: 100%;
     max-width: 750px;
-    animation: appear 1.5s ease;
+    animation: appear 1.2s ease;
 }
 
 .small-title {
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     color: #e9c9a0;
     font-size: 13px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
     font-family: 'Amiri', serif;
-    font-size: clamp(55px, 10vw, 100px);
-    font-weight: 700;
-    line-height: 1.4;
-    margin-bottom: 15px;
+    font-size: clamp(48px, 10vw, 90px);
+    line-height: 1.5;
+    margin-bottom: 12px;
 }
 
 .hero p {
-    font-size: 17px;
+    font-size: 16px;
     color: #f1e4dc;
     line-height: 2;
 }
 
 .main-button {
     display: inline-block;
-    margin-top: 35px;
-    padding: 13px 35px;
+    margin-top: 30px;
+    padding: 12px 30px;
     border: 1px solid #e5c39b;
     border-radius: 40px;
     color: white;
@@ -84,10 +92,12 @@ body {
 }
 
 section {
-    padding: 90px 20px;
+    width: 100%;
+    padding: 75px 18px;
 }
 
 .container {
+    width: 100%;
     max-width: 950px;
     margin: auto;
 }
@@ -95,32 +105,33 @@ section {
 .section-title {
     text-align: center;
     font-family: 'Amiri', serif;
-    font-size: clamp(35px, 7vw, 55px);
+    font-size: clamp(34px, 7vw, 52px);
     color: #793e49;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .section-subtitle {
     text-align: center;
     color: #927d76;
-    margin-bottom: 45px;
+    margin-bottom: 35px;
     line-height: 2;
 }
 
-.letter-section {
+.letter-section,
+.song-section {
     background: #fffdf9;
 }
 
 .letter {
+    width: 100%;
     max-width: 750px;
     margin: auto;
-    padding: 45px 35px;
+    padding: 35px 22px;
     background: white;
     border: 1px solid #eadbc9;
-    box-shadow: 0 15px 45px rgba(75, 43, 43, .06);
+    box-shadow: 0 12px 35px rgba(75,43,43,.06);
     text-align: center;
-    border-radius: 8px;
-    position: relative;
+    border-radius: 10px;
 }
 
 .letter::before {
@@ -128,13 +139,13 @@ section {
     display: block;
     font-size: 28px;
     color: #b8757b;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .letter p {
     font-family: 'Amiri', serif;
-    font-size: 24px;
-    line-height: 2.2;
+    font-size: clamp(20px, 4vw, 24px);
+    line-height: 2.1;
     color: #63464a;
 }
 
@@ -143,54 +154,50 @@ section {
 }
 
 .reason-card {
+    width: 100%;
     max-width: 650px;
-    min-height: 260px;
+    min-height: 270px;
     margin: auto;
     background: #fffdf9;
     border: 1px solid #e5d1c0;
     border-radius: 12px;
-    padding: 40px 25px;
+    padding: 30px 18px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 15px 35px rgba(65, 35, 35, .06);
+    box-shadow: 0 12px 30px rgba(65,35,35,.06);
 }
 
 .reason-number {
     color: #b58a61;
     font-size: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .reason-text {
     font-family: 'Amiri', serif;
-    font-size: clamp(25px, 5vw, 35px);
+    font-size: clamp(24px, 5vw, 34px);
     line-height: 1.8;
     color: #713e48;
     min-height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow-wrap: anywhere;
 }
 
 .reason-button {
-    margin-top: 25px;
-    padding: 12px 30px;
+    margin-top: 20px;
+    padding: 11px 26px;
     border: none;
     border-radius: 30px;
     background: #793e49;
     color: white;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     cursor: pointer;
-    transition: .3s;
-}
-
-.reason-button:hover {
-    background: #a35e68;
-    transform: translateY(-2px);
 }
 
 .progress {
@@ -199,7 +206,7 @@ section {
     height: 5px;
     background: #eee2d8;
     border-radius: 10px;
-    margin-top: 25px;
+    margin-top: 22px;
     overflow: hidden;
 }
 
@@ -207,25 +214,23 @@ section {
     height: 100%;
     width: 1%;
     background: #a35e68;
-    transition: .4s;
-}
-
-.song-section {
-    background: #fffdf9;
-    text-align: center;
+    transition: width .4s;
 }
 
 .song-box {
+    width: 100%;
     max-width: 650px;
     margin: auto;
-    padding: 25px;
+    padding: 18px;
     background: #f5ede5;
     border-radius: 12px;
 }
 
 .song-box iframe {
+    display: block;
     width: 100%;
-    height: 315px;
+    aspect-ratio: 16 / 9;
+    height: auto;
     border: none;
     border-radius: 8px;
 }
@@ -238,14 +243,14 @@ section {
 
 .final-section h2 {
     font-family: 'Amiri', serif;
-    font-size: clamp(40px, 8vw, 65px);
+    font-size: clamp(38px, 8vw, 60px);
     color: #e8c6a0;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .final-section p {
     font-family: 'Amiri', serif;
-    font-size: 25px;
+    font-size: clamp(21px, 4vw, 25px);
     line-height: 2;
     max-width: 700px;
     margin: auto;
@@ -255,7 +260,7 @@ section {
 .heart {
     color: #d58b91;
     font-size: 35px;
-    margin-top: 25px;
+    margin-top: 20px;
     animation: beat 1.2s infinite;
 }
 
@@ -267,28 +272,93 @@ footer {
     font-size: 12px;
 }
 
+/* زر المفاجأة */
+.surprise-area {
+    text-align: center;
+    padding: 45px 15px;
+    background: #fff8f4;
+}
+
+.surprise-button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #9b5362, #6f3547);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(121,62,73,.2);
+    transition: transform .2s;
+}
+
+.surprise-button:active {
+    transform: scale(.95);
+}
+
+.surprise-caption {
+    color: #98777a;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* القلوب والورود والنجوم */
+.floating-item {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    bottom: -50px;
+    animation: floatUp 3.5s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(.6);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--drift), -110vh, 0) rotate(35deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
 @keyframes appear {
-    from {opacity: 0; transform: translateY(25px);}
+    from {opacity: 0; transform: translateY(18px);}
     to {opacity: 1; transform: translateY(0);}
 }
 
 @keyframes beat {
     0%, 100% {transform: scale(1);}
-    50% {transform: scale(1.2);}
+    50% {transform: scale(1.15);}
 }
 
-@media(max-width:600px) {
-    section {padding: 65px 17px;}
-    .letter {padding: 30px 20px;}
-    .letter p {font-size: 21px;}
-    .song-box iframe {height: 220px;}
+@media(max-width: 600px) {
+    section {
+        padding: 60px 15px;
+    }
+
+    .hero {
+        min-height: 90svh;
+    }
+
+    .letter {
+        padding: 28px 17px;
+    }
+
+    .reason-card {
+        padding: 25px 15px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- الصفحة الرئيسية -->
 <header class="hero">
     <div class="hero-content">
         <div class="small-title">A LITTLE SOMETHING FOR YOU</div>
@@ -301,7 +371,6 @@ footer {
     </div>
 </header>
 
-<!-- رسالة إلى حبيبتي -->
 <section class="letter-section" id="letter">
     <div class="container">
         <h2 class="section-title">إلى حبيبتي</h2>
@@ -323,24 +392,17 @@ footer {
     </div>
 </section>
 
-<!-- 100 سبب -->
 <section class="reasons-section">
     <div class="container">
         <h2 class="section-title">100 سبب بحبك عشانهم</h2>
-        <p class="section-subtitle">
-            وكل سبب فيهم وراه حكاية في قلبي ❤️
-        </p>
+        <p class="section-subtitle">وكل سبب فيهم وراه حكاية في قلبي ❤️</p>
 
         <div class="reason-card">
-            <div class="reason-number" id="reasonNumber">السبب رقم 1 من 100</div>
-            <div class="reason-text" id="reasonText">
-                بحبك لأنك بقيتي أجمل جزء في يومي.
-            </div>
-
+            <div class="reason-number" id="reasonNumber"></div>
+            <div class="reason-text" id="reasonText"></div>
             <button class="reason-button" onclick="nextReason()">
                 السبب اللي بعده ♥
             </button>
-
             <div class="progress">
                 <div class="progress-bar" id="progressBar"></div>
             </div>
@@ -348,13 +410,20 @@ footer {
     </div>
 </section>
 
-<!-- الأغنية -->
+<!-- زر المفاجأة -->
+<div class="surprise-area">
+    <button class="surprise-button" onclick="makeMagic()">
+        اضغطي هنا يا حبيبتي 💗
+    </button>
+    <p class="surprise-caption">
+        عندي ليكي مفاجأة صغيرة مليانة حب 🌹
+    </p>
+</div>
+
 <section class="song-section">
     <div class="container">
         <h2 class="section-title">أغنيتنا 🎶</h2>
-        <p class="section-subtitle">
-            كل ما تسمعيها افتكريني ❤️
-        </p>
+        <p class="section-subtitle">كل ما تسمعيها افتكريني ❤️</p>
 
         <div class="song-box">
             <iframe
@@ -367,7 +436,6 @@ footer {
     </div>
 </section>
 
-<!-- النهاية -->
 <section class="final-section">
     <div class="container">
         <h2>ولسه البداية...</h2>
@@ -493,33 +561,44 @@ const reasons = [
 let currentReason = 0;
 
 function showReason() {
-    document.getElementById("reasonText").textContent =
-        reasons[currentReason];
-
+    document.getElementById("reasonText").textContent = reasons[currentReason];
     document.getElementById("reasonNumber").textContent =
         "السبب رقم " + (currentReason + 1) + " من 100";
 
     document.getElementById("progressBar").style.width =
-        ((currentReason + 1) / 100 * 100) + "%";
+        ((currentReason + 1) / reasons.length * 100) + "%";
 
-    const button = document.querySelector(".reason-button");
-
-    button.textContent = currentReason === 99
-        ? "ابدئي من الأول ♥"
-        : "السبب اللي بعده ♥";
+    document.querySelector(".reason-button").textContent =
+        currentReason === 99 ? "ابدئي من الأول ♥" : "السبب اللي بعده ♥";
 }
 
 function nextReason() {
-    currentReason++;
-
-    if (currentReason >= reasons.length) {
-        currentReason = 0;
-    }
-
+    currentReason = (currentReason + 1) % reasons.length;
     showReason();
 }
 
 showReason();
+
+/* مفاجأة القلوب والورود والنجوم */
+function makeMagic() {
+    const symbols = ["❤️", "💖", "💕", "🌹", "🌸", "🌷", "⭐", "✨", "💗"];
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+            const item = document.createElement("div");
+            item.className = "floating-item";
+            item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            item.style.left = Math.random() * 95 + "vw";
+            item.style.fontSize = (18 + Math.random() * 22) + "px";
+            item.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 3600);
+        }, i * 65);
+    }
+}
 </script>
 
 </body>
