@@ -17,25 +17,22 @@
 
 html {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
 }
 
 body {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: 'Cairo', sans-serif;
     background: #faf6f0;
     color: #422b2b;
 }
 
-img, iframe {
-    max-width: 100%;
-}
-
 .hero {
     width: 100%;
+    min-height: 100vh;
     min-height: 100svh;
     display: flex;
     align-items: center;
@@ -217,6 +214,38 @@ section {
     transition: width .4s;
 }
 
+/* قسم المفاجأة */
+.surprise-area {
+    text-align: center;
+    padding: 45px 15px;
+    background: #fff8f4;
+}
+
+.surprise-button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #9b5362, #6f3547);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(121,62,73,.2);
+    transition: transform .2s;
+}
+
+.surprise-button:active {
+    transform: scale(.95);
+}
+
+.surprise-caption {
+    color: #98777a;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* الأغنية */
 .song-box {
     width: 100%;
     max-width: 650px;
@@ -272,38 +301,7 @@ footer {
     font-size: 12px;
 }
 
-/* زر المفاجأة */
-.surprise-area {
-    text-align: center;
-    padding: 45px 15px;
-    background: #fff8f4;
-}
-
-.surprise-button {
-    border: none;
-    border-radius: 50px;
-    padding: 15px 28px;
-    background: linear-gradient(135deg, #9b5362, #6f3547);
-    color: white;
-    font-family: 'Cairo', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 7px 20px rgba(121,62,73,.2);
-    transition: transform .2s;
-}
-
-.surprise-button:active {
-    transform: scale(.95);
-}
-
-.surprise-caption {
-    color: #98777a;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-/* القلوب والورود والنجوم */
+/* حركة القلوب والورود والنجوم */
 .floating-item {
     position: fixed;
     z-index: 9999;
@@ -354,11 +352,19 @@ footer {
         padding: 25px 15px;
     }
 }
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- الصفحة الرئيسية -->
 <header class="hero">
     <div class="hero-content">
         <div class="small-title">A LITTLE SOMETHING FOR YOU</div>
@@ -371,6 +377,7 @@ footer {
     </div>
 </header>
 
+<!-- رسالة حبيبتي -->
 <section class="letter-section" id="letter">
     <div class="container">
         <h2 class="section-title">إلى حبيبتي</h2>
@@ -392,6 +399,7 @@ footer {
     </div>
 </section>
 
+<!-- 100 سبب -->
 <section class="reasons-section">
     <div class="container">
         <h2 class="section-title">100 سبب بحبك عشانهم</h2>
@@ -420,6 +428,7 @@ footer {
     </p>
 </div>
 
+<!-- الأغنية الجديدة -->
 <section class="song-section">
     <div class="container">
         <h2 class="section-title">أغنيتنا 🎶</h2>
@@ -427,8 +436,8 @@ footer {
 
         <div class="song-box">
             <iframe
-                src="https://www.youtube-nocookie.com/embed/z4KMUyXeXEk"
-                title="Our song"
+                src="https://www.youtube-nocookie.com/embed/pokJURD6MEI"
+                title="أغنيتنا ❤️"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
             </iframe>
@@ -436,6 +445,7 @@ footer {
     </div>
 </section>
 
+<!-- النهاية -->
 <section class="final-section">
     <div class="container">
         <h2>ولسه البداية...</h2>
@@ -561,7 +571,9 @@ const reasons = [
 let currentReason = 0;
 
 function showReason() {
-    document.getElementById("reasonText").textContent = reasons[currentReason];
+    document.getElementById("reasonText").textContent =
+        reasons[currentReason];
+
     document.getElementById("reasonNumber").textContent =
         "السبب رقم " + (currentReason + 1) + " من 100";
 
@@ -587,11 +599,15 @@ function makeMagic() {
         setTimeout(() => {
             const item = document.createElement("div");
             item.className = "floating-item";
-            item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            item.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
 
             item.style.left = Math.random() * 95 + "vw";
             item.style.fontSize = (18 + Math.random() * 22) + "px";
-            item.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+            item.style.setProperty(
+                "--drift",
+                (Math.random() * 120 - 60) + "px"
+            );
 
             document.body.appendChild(item);
 
